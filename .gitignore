@@ -1,0 +1,21 @@
+# This workspace contains unrelated projects. Track only Source Check files.
+/*
+!/.gitignore
+!/app.py
+!/source_check.py
+!/requirements.txt
+!/README.md
+!/.streamlit/
+!/data/
+!/scripts/
+!/tests/
+.streamlit/*
+!.streamlit/config.toml
+!.streamlit/secrets.toml.example
+.streamlit/secrets.toml
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store
