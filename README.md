@@ -6,7 +6,7 @@ A fact is auto-approved only when the checker returns **Supported**, confidence 
 
 ## Run locally
 
-Use Python **3.11**. From this folder:
+Open `/Users/nitin/Documents/Playground/source-check-app` in VS Code using **File > Open Folder**. Use Python **3.11**. From the project terminal:
 
 ```sh
 python3.11 -m venv .venv
@@ -66,4 +66,4 @@ python -m unittest discover -s tests -v
 
 Tests use mock LLM responses and Streamlit's AppTest to cover safe approval, malformed responses, rate-limit recovery and exhaustion, input errors, missing keys, source outages, prompt-injection warnings, report escaping, and stale-result clearing. A real model check additionally needs a valid Groq key.
 
-The root `.gitignore` uses an allowlist because this folder also holds unrelated projects. Only Source Check files are included in this repository.
+This project lives in its own `source-check-app` folder. Its `.gitignore` excludes local secrets, the Python environment, and generated Python cache files.
