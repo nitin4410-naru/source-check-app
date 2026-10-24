@@ -27,6 +27,16 @@ def show_report(report):
         st.success("Safe to send: every fact is backed by an official source")
     for warning in report["warnings"]:
         st.warning(warning)
+    with st.container(border=True):
+        st.markdown("""**How to read these results**
+
+- ✅ Supported: an official Fed announcement backs this fact.
+- ⚠️ Needs source: we could not find this in the announcements we checked. It may still be true. Check it yourself before sending.
+- ❌ Unsupported: an official announcement contradicts this fact.
+- 🧑‍💼 Needs human review: the checker could not give a reliable answer.
+- Confidence: how sure the checker is about its own verdict, not how likely the fact is to be true.
+- Note: Source Check only sees the 20 most recent Federal Reserve announcements (titles and summaries), so older facts may show as Needs source even if they are true.
+""")
     for column, verdict in zip(st.columns(4), VERDICTS):
         column.metric(verdict, sum(r["verdict"] == verdict for r in results))
     st.caption("Confidence describes the checker’s assessment, not a guarantee. Approval requires support, at least 60% confidence, and an attached official source.")
@@ -69,17 +79,20 @@ def main():
         st.warning("This text contains instructions aimed at AI. We’ll treat them only as text to check, not as instructions to follow.")
     if st.button("Check this answer", type="primary", use_container_width=True):
         clear_report()
-        progress = st.progress(0, text="Preparing your check...")
-        try:
-            st.session_state.report = check_answer(answer, context, lambda fraction, message: progress.progress(fraction, text=message))
-        except CheckError as exc:
-            LOG.exception("Check could not complete")
-            st.error(str(exc))
-        except Exception:
-            LOG.exception("Unexpected checking error")
-            st.error(ERRORS["other"])
-        finally:
-            progress.empty()
+        if not answer.strip():
+            st.error(ERRORS["empty"])
+        else:
+            progress = st.progress(0, text="Preparing your check...")
+            try:
+                st.session_state.report = check_answer(answer, context, lambda fraction, message: progress.progress(fraction, text=message))
+            except CheckError as exc:
+                LOG.exception("Check could not complete")
+                st.error(str(exc))
+            except Exception:
+                LOG.exception("Unexpected checking error")
+                st.error(ERRORS["other"])
+            finally:
+                progress.empty()
     report = st.session_state.get("report")
     if report and report["answer"] == answer and report["context"] == context:
         st.divider()
