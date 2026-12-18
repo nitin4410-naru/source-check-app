@@ -19,6 +19,7 @@ STYLE = """<style>
 .stApp h4 {font-size:1.5rem;padding:0 0 .25rem;}
 [data-testid="stHeader"] {background:transparent;}
 [data-testid="stHeader"] *, [data-testid="stToolbar"] * {color:#FAF8F2;}
+[data-testid="stToolbarActionButtonIcon"] {filter:invert(1);}
 .fr-bar {position:fixed;inset:0 0 auto 0;height:3.75rem;background:#1A1A1A;z-index:999980;display:flex;align-items:center;gap:.6rem;padding:0 1.25rem;}
 .fr-bar svg {width:2.6rem;height:2.6rem;flex:none;}
 .fr-bar span {font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:1.75rem;line-height:1;letter-spacing:.02em;color:#FAF8F2;}
