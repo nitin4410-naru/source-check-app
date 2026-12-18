@@ -29,7 +29,7 @@ ERRORS = {
     "short": "This is too short to check. Paste the full answer the chatbot gave.",
     "long": "This answer is too long to check at once. Split it into smaller parts (under 3,000 characters).",
     "no_claims": "I couldn't find any facts to check. This answer may only contain greetings or opinions.",
-    "key": "Source Check isn't set up correctly right now. Please try again later.",
+    "key": "FirstRead isn't set up correctly right now. Please try again later.",
     "rate": "Too many checks at once. Please wait about one minute and try again.",
     "other": "Something went wrong while checking. Please try again. If it keeps happening, try a shorter answer.",
 }
@@ -260,7 +260,7 @@ def report_csv(report: dict) -> str:
 def report_html(report: dict) -> str:
     pending = sum(not r["approved"] for r in report["results"])
     decision = f"Do not send yet: {pending} facts need a person to review" if pending else "Safe to send: every fact is backed by an official source"
-    parts = ["<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Source Check report</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:900px;margin:40px auto;padding:0 24px;color:#0f172a}article{border:1px solid #cbd5e1;border-radius:8px;padding:20px;margin:20px 0}a{color:#1e3a5f}blockquote{margin:0;white-space:pre-wrap}h1,h2{line-height:1.3}</style><body><h1>Source Check</h1>", f"<h2>{escape(decision)}</h2><p>Checked at {escape(report['checked_at'])}</p>"]
+    parts = ["<!doctype html><html lang='en'><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>FirstRead report</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:900px;margin:40px auto;padding:0 24px;color:#1a1a1a;background:#faf8f2}article{border:1px solid #1a1a1a;border-radius:8px;padding:20px;margin:20px 0}a{color:#1a1a1a}blockquote{margin:0;white-space:pre-wrap}h1,h2{line-height:1.3}</style><body><h1>FirstRead</h1>", f"<h2>{escape(decision)}</h2><p>Checked at {escape(report['checked_at'])}</p>"]
     bundle = report["sources"]
     parts.append(f"<p>Checked against {len(bundle['items'])} Federal Reserve announcements, latest from {escape(bundle['latest'] or 'unavailable')}. Evidence is limited to announcement titles and summaries.</p>")
     parts.extend(f"<p>{escape(w)}</p>" for w in report["warnings"])
@@ -270,5 +270,5 @@ def report_html(report: dict) -> str:
             s = r["source"]
             parts.append(f"<p><a href='{escape(s['link'], quote=True)}'>{escape(s['title'])}</a> — {escape(s['date'])}</p>")
         parts.append("</article>")
-    parts.append("<footer>Source Check flags facts for review. A person makes the final decision.</footer></body></html>")
+    parts.append("<footer>FirstRead flags facts for review. A person makes the final decision.</footer></body></html>")
     return "".join(parts)
